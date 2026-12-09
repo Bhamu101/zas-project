@@ -31,7 +31,7 @@ export default function SystemStatusStrip({ systemStatus, kpis, systemInfo, aler
   const tone = criticalCount > 0 ? "critical" : baseTone;
 
   return (
-    <section className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+    <section className="overflow-hidden glass rounded-[var(--radius-lg)] border shadow-[var(--shadow-card)]">
       {/* Single lime rule: brand presence without a page-scale wash of colour. */}
       <div className="h-1 bg-[var(--color-brand)]" />
       <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">

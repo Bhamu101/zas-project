@@ -33,7 +33,7 @@ import { ROUTES, idForPath, pathForId } from "./routes";
 
 function LoadingScreen() {
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] p-4 sm:p-5">
+    <div className="min-h-screen p-4 sm:p-5">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
         <PanelSkeleton height="h-20" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -72,7 +72,7 @@ function App() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--color-bg)] p-6">
+      <div className="flex min-h-screen items-center justify-center p-6">
         <ErrorState
           title="Could not load farm data"
           message={error}
@@ -118,7 +118,7 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--color-bg)] font-display text-[var(--color-ink)]">
+    <div className="flex h-screen overflow-hidden font-display text-[var(--color-ink)]">
       {/* Desktop sidebar */}
       <div className="hidden lg:flex">
         <Sidebar activePage={activePage} onNavigate={setActivePage} open={sidebarOpen} />

@@ -100,7 +100,7 @@ export default function Sidebar({ activePage, onNavigate, open = true, mobile = 
 
   return (
     <aside
-      className={`flex h-full shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-surface)] transition-[width] duration-300 ${
+      className={`flex h-full shrink-0 flex-col glass border-r transition-[width] duration-300 ${
         mobile ? "w-[248px]" : expanded ? "w-[248px]" : "w-[72px]"
       }`}
     >

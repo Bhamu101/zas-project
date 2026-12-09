@@ -20,7 +20,7 @@ export function Skeleton({ className = "" }) {
 /** Card-shaped skeleton for a KPI tile. */
 export function StatSkeleton() {
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+    <div className="glass rounded-[var(--radius-lg)] border p-4">
       <Skeleton className="h-3 w-24" />
       <Skeleton className="mt-3 h-7 w-32" />
       <Skeleton className="mt-2 h-3 w-20" />
@@ -32,7 +32,7 @@ export function StatSkeleton() {
 /** Full-panel skeleton for a chart or list. */
 export function PanelSkeleton({ height = "h-64" }) {
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+    <div className="glass rounded-[var(--radius-lg)] border p-4">
       <Skeleton className="h-4 w-40" />
       <Skeleton className={`mt-4 w-full ${height}`} />
     </div>

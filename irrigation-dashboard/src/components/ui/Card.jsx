@@ -2,13 +2,14 @@
 // re-declaring a surface/border/shadow/radius combination inline, which is how
 // the pages drifted apart from each other in the first place.
 //
-// Uses semantic tokens, so dark mode comes from re-pointing those tokens
-// instead of a per-class override.
+// Frosted glass over the blurred photo backdrop (.glass in index.css). Uses
+// semantic tokens, so dark mode comes from re-pointing those tokens instead of
+// a per-class override.
 
 export function Card({ as: Tag = "div", className = "", children, ...rest }) {
   return (
     <Tag
-      className={`rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] ${className}`}
+      className={`glass rounded-[var(--radius-lg)] border shadow-[var(--shadow-card)] ${className}`}
       {...rest}
     >
       {children}

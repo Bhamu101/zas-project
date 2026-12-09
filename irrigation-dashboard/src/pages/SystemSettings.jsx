@@ -214,7 +214,7 @@ export default function SystemSettings({ dashboard }) {
   // ---- loading / error --------------------------------------------------
   if (loading && !settings) {
     return (
-      <div className="mx-auto max-w-6xl rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm text-[var(--color-muted)]">
+      <div className="mx-auto max-w-6xl glass rounded-xl border p-6 text-sm text-[var(--color-muted)]">
         Loading system settings…
       </div>
     );

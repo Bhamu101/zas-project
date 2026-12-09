@@ -97,7 +97,7 @@
  *   Bed 1 grows Covo. These mirror CROP_TARGETS["Covo"] in
  *   backend/main.py — change them in both places together:
  *       trigger      32 % VWC   (start watering below this)
- *       optimal min  48 % VWC   (stop watering once reached)
+ *       optimal min  75 % VWC   (stop watering once reached)
  *
  * CALIBRATION
  *   Raw ADC (0–4095) maps linearly to VWC % between two points
@@ -124,8 +124,7 @@
 // WIFI
 // ============================================================
 
-// WiFi credentials and the backend shared secret live in secrets.h,
-// which is gitignored. Copy secrets.h.example to secrets.h and fill it in.
+// Credentials stay in the Git-ignored secrets.h beside this sketch.
 #include "secrets.h"
 
 
@@ -216,7 +215,7 @@ const int RELAY_ON_LEVEL  = RELAY_ACTIVE_LOW ? LOW  : HIGH;
 // ============================================================
 
 const int VWC_TRIGGER     = 32;
-const int VWC_OPTIMAL_MIN = 48;
+const int VWC_OPTIMAL_MIN = 75;
 
 
 // ============================================================
@@ -248,7 +247,7 @@ const int SENSOR_SAMPLES = 16;
 // TIMING / SAFETY
 // ============================================================
 
-const unsigned long SENSOR_READ_MS       = 2000;
+const unsigned long SENSOR_READ_MS       = 250;
 
 // The R385 must never run against a closed valve, so the pump
 // only starts after the solenoid has had time to open.
@@ -264,7 +263,7 @@ const unsigned long VALVE_CLOSE_DELAY_MS = 1500;
  * been timed. Before trusting the automatic loop unattended:
  *
  *   1. Run ONE manual cycle and time how long the probe takes to
- *      climb from its dry reading to 48 %.
+ *      climb from its dry reading to 75 %.
  *   2. Set AUTO_MAX_RUN_SEC to roughly twice that — long enough
  *      that a normal cycle ends on moisture, short enough that a
  *      dead probe cannot water the bed indefinitely.

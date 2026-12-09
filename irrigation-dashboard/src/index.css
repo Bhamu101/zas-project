@@ -52,6 +52,12 @@
   --color-border: #e2e8f0;
   --color-border-strong: #cbd5e1;
 
+  /* Frosted glass over the blurred photo backdrop (see body::before). The
+     tint is laid over the photo itself so muted text keeps its contrast. */
+  --color-glass: rgba(255, 255, 255, 0.64);
+  --color-glass-border: rgba(255, 255, 255, 0.7);
+  --backdrop-tint: rgba(245, 246, 248, 0.45);
+
   /* ---- Semantic status --------------------------------------------------
      Independent of the brand on purpose, so "critical" never competes with
      "this is our colour". All meet 4.5:1 on white as text. */
@@ -121,6 +127,10 @@
   --color-border: #24304a;
   --color-border-strong: #33415c;
 
+  --color-glass: rgba(19, 28, 46, 0.66);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --backdrop-tint: rgba(11, 17, 32, 0.62);
+
   --color-brand-text: #bef264;
   --color-brand-subtle: #1f2c12;
 
@@ -159,6 +169,39 @@ body {
   font-family: var(--font-display);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Blurred plant-photo backdrop behind every page, seen through the glass
+   panels. Overscanned (-8% inset + 1.1 scale) so the blur never shows a sharp
+   edge, and tinted per theme so text stays readable. Brought back from the
+   pre-design-system dashboard. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -8%;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--backdrop-tint), var(--backdrop-tint)),
+    url("/images/plant-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(14px);
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+/* Frosted-glass surface. Unlayered, so it wins over Tailwind's bg/border
+   utilities on the same element. */
+.glass {
+  background-color: var(--color-glass);
+  border-color: var(--color-glass-border);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+/* A deliberate accent border survives the glass treatment. */
+.glass.border-brand {
+  border-color: var(--color-brand);
 }
 
 /* Figures line up in columns and don't reflow as digits change. */

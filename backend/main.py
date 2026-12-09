@@ -79,9 +79,9 @@ def get_esp32_status(timeout: float = 2.5):
 
 # The dashboard and the mobile app both poll /api/dashboard every few seconds,
 # and there can be several clients open at once. The ESP32's single-threaded
-# WebServer doesn't like being hit that often, so /status is fetched at most
-# once per ESP32_POLL_SECONDS and the result is reused in between.
-ESP32_POLL_SECONDS = 4
+# WebServer doesn't like being hit too often, so /status is cached between
+# polls. One second keeps active-cycle readings responsive without flooding it.
+ESP32_POLL_SECONDS = 1
 _esp32_last_poll = 0.0
 _esp32_online = False
 _esp32_prev_state = "idle"
@@ -246,7 +246,7 @@ def send_whatsapp_alert(message: str) -> None:
 # optimal band; tomato is deeper-rooted and more drought-tolerant and is run
 # slightly drier (a mild dry-down improves fruit set and reduces splitting).
 CROP_TARGETS = {
-    "Covo":   {"vwcTrigger": 32, "vwcOptimalMin": 48, "vwcOptimalMax": 68},
+    "Covo":   {"vwcTrigger": 32, "vwcOptimalMin": 75, "vwcOptimalMax": 75},
     "Tsunga": {"vwcTrigger": 30, "vwcOptimalMin": 45, "vwcOptimalMax": 65},
     "Tomato": {"vwcTrigger": 22, "vwcOptimalMin": 34, "vwcOptimalMax": 52},
 }

@@ -4,9 +4,8 @@ import { apiFetch } from "../lib/apiClient";
 
 const POLL_INTERVAL_MS = 15000;
 // While any bed is irrigating the cycle countdown and pump state change by the
-// second, so poll faster. The backend reads the ESP32 at most every 4 s
-// (ESP32_POLL_SECONDS), so going below that would only re-fetch cached values.
-const ACTIVE_POLL_INTERVAL_MS = 3000;
+// second, so poll at the backend's one-second ESP32 refresh cadence.
+const ACTIVE_POLL_INTERVAL_MS = 1000;
 
 export function useDashboardData() {
   const [data, setData] = useState(null);

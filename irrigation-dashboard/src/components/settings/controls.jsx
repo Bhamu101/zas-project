@@ -142,7 +142,7 @@ export function SelectField({ id, value, options, onChange, disabled }) {
 
 export function SettingsCard({ title, action, children }) {
   return (
-    <section className="rounded-xl border border-brand bg-[var(--color-surface)] shadow-sm">
+    <section className="glass rounded-xl border border-brand shadow-sm">
       <header className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] px-4 py-3 sm:px-5">
         <h2 className="text-sm font-bold text-[var(--color-ink)]">{title}</h2>
         {action}
@@ -235,7 +235,7 @@ export function Toast({ tone = "online", message, onClose }) {
 export function SaveBar({ dirty, saving, error, canEdit, onSave, onCancel }) {
   if (!canEdit || (!dirty && !error)) return null;
   return (
-    <div className="sticky bottom-0 z-40 -mx-4 mt-2 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 sm:-mx-5 sm:px-5">
+    <div className="sticky bottom-0 z-40 -mx-4 mt-2 glass border-t px-4 py-3 sm:-mx-5 sm:px-5">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
         <p className={`text-xs font-medium ${error ? "text-[var(--color-danger)]" : "text-[var(--color-warn)]"}`}>
           {error ? error : "You have unsaved changes."}

@@ -91,7 +91,7 @@ export default function TopBar({ activePage = "dashboard", alerts = [], onNaviga
   );
 
   return (
-    <header className="relative z-20 flex h-[var(--topbar-h)] shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 sm:px-4">
+    <header className="relative z-20 flex h-[var(--topbar-h)] shrink-0 items-center justify-between gap-4 glass border-b px-3 sm:px-4">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"

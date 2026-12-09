@@ -1,0 +1,276 @@
+/* Landing page. Theme-independent: always dark, lime accent from the brand. */
+
+.landing {
+  --l-bg: #0b1120;
+  --l-surface: #131c2e;
+  --l-ink: #f1f5f9;
+  --l-muted: #94a3b8;
+  --l-brand: #c7ff2e;
+  --l-brand-ink: #0f0f0f;
+  background: var(--l-bg);
+  color: var(--l-ink);
+  font-family: var(--font-display, "IBM Plex Sans", system-ui, sans-serif);
+  min-height: 100vh;
+}
+
+/* ---- Top bar ------------------------------------------------------------ */
+.landing-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(16px, 4vw, 40px);
+  pointer-events: none;
+}
+.landing-nav > * {
+  pointer-events: auto;
+}
+/* Once the page scrolls, give the bar a backing so it never sits over text. */
+.landing-nav.scrolled {
+  background: rgba(11, 17, 32, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #24304a;
+  pointer-events: auto;
+}
+.landing-wordmark {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: #fdf1e1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 12px;
+  background: var(--l-brand);
+  color: var(--l-brand-ink);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 120ms ease, background 120ms ease;
+}
+.landing-btn:hover {
+  background: #a3e635;
+  transform: translateY(-1px);
+}
+.landing-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.landing-btn-sm {
+  padding: 9px 18px;
+  font-size: 0.9rem;
+}
+
+/* ---- Hero (sticky stage, scroll-linked) ---------------------------------- */
+.landing-hero {
+  position: relative;
+  height: calc(100vh + 900px);
+  min-height: 1300px;
+}
+.landing-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.landing-world {
+  --kicker-y: 0px;
+  --kicker-opacity: 1;
+  --title-y: 0px;
+  --title-scale: 1;
+  --title-opacity: 1;
+  --tagline-y: 0px;
+  --tagline-opacity: 1;
+  --shade-alpha: 0.12;
+  position: absolute;
+  inset: 0;
+}
+.landing-scene {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #14532d 0%, #15803d 45%, #0b3a1f 100%);
+}
+.landing-photos {
+  position: absolute;
+  inset: 0;
+}
+.landing-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 1800ms ease;
+}
+.landing-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 20, 12, 0.42);
+}
+.landing-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 26, 17, var(--shade-alpha)) 0%,
+    rgba(11, 26, 17, 0) 45%,
+    rgba(11, 26, 17, calc(var(--shade-alpha) + 0.1)) 100%
+  );
+  pointer-events: none;
+}
+.landing-copy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 900px);
+  transform: translate3d(-50%, -50%, 0);
+  text-align: center;
+  padding: 0 24px;
+}
+.landing-kicker {
+  display: inline-block;
+  color: rgba(253, 241, 225, 0.88);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+  transform: translate3d(0, var(--kicker-y), 0);
+  opacity: var(--kicker-opacity);
+}
+.landing-title {
+  margin: 18px 0 0;
+  color: #fdf1e1;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.8rem, 7.4vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+  transform: translate3d(0, var(--title-y), 0) scale(var(--title-scale));
+  opacity: var(--title-opacity);
+}
+.landing-tagline {
+  margin: 22px auto 30px;
+  max-width: 560px;
+  color: rgba(253, 241, 225, 0.94);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  transform: translate3d(0, var(--tagline-y), 0);
+  opacity: var(--tagline-opacity);
+}
+.landing-copy .landing-btn {
+  opacity: var(--tagline-opacity);
+  transform: translate3d(0, var(--tagline-y), 0);
+}
+.landing-scrollcue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  color: rgba(253, 241, 225, 0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: var(--tagline-opacity);
+}
+
+/* ---- Body sections ------------------------------------------------------- */
+.landing-body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px clamp(16px, 4vw, 40px) 0;
+}
+.landing-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6vw, 80px);
+  align-items: center;
+  padding: clamp(40px, 8vw, 96px) 0;
+  border-top: 1px solid #24304a;
+}
+.landing-feature:first-child {
+  border-top: 0;
+}
+.landing-feature.flip .landing-feature-text {
+  order: 2;
+}
+.landing-eyebrow {
+  color: var(--l-brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.landing-feature h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.landing-feature p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.landing-feature-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--l-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.landing-cta {
+  text-align: center;
+  padding: clamp(56px, 10vw, 120px) 0;
+  border-top: 1px solid #24304a;
+}
+.landing-cta h2 {
+  margin: 0 0 28px;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  letter-spacing: -0.01em;
+}
+.landing-foot {
+  padding: 28px 16px 40px;
+  text-align: center;
+  color: var(--l-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .landing-feature {
+    grid-template-columns: 1fr;
+  }
+  .landing-feature.flip .landing-feature-text {
+    order: 0;
+  }
+  .landing-hero {
+    min-height: 1100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-photo,
+  .landing-btn {
+    transition: none;
+  }
+}

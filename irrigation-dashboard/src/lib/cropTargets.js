@@ -5,7 +5,7 @@
 // Mirrors CROP_TARGETS in backend/main.py — used only as a fallback when the
 // backend payload doesn't carry per-bed thresholds yet.
 export const CROP_TARGETS = {
-  Covo:   { vwcTrigger: 32, vwcOptimalMin: 48, vwcOptimalMax: 68 },
+  Covo:   { vwcTrigger: 32, vwcOptimalMin: 75, vwcOptimalMax: 75 },
   Tsunga: { vwcTrigger: 30, vwcOptimalMin: 45, vwcOptimalMax: 65 },
   Tomato: { vwcTrigger: 22, vwcOptimalMin: 34, vwcOptimalMax: 52 },
 };

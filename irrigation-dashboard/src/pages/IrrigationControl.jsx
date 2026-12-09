@@ -138,16 +138,71 @@ function useCycleProgress(bed, running, totalSecOverride) {
   return progress;
 }
 
+function useAutomaticCycleProgress(bed, running, vwc, optimalMin) {
+  const [cycle, setCycle] = useState({
+    started: false,
+    active: false,
+    pct: 0,
+    startVwc: null,
+    lastVwc: null,
+  });
+
+  if (bed.cycleType === "auto" && running) {
+    const startVwc = cycle.active
+      ? cycle.startVwc
+      : Math.min(vwc, bed.vwcTrigger ?? vwc);
+    const range = optimalMin - startVwc;
+    const pct = range <= 0
+      ? (vwc >= optimalMin ? 100 : 0)
+      : Math.max(0, Math.min(100, ((vwc - startVwc) / range) * 100));
+    if (!cycle.active || cycle.lastVwc !== vwc || cycle.pct !== pct) {
+      setCycle({ started: true, active: true, startVwc, lastVwc: vwc, pct });
+    }
+  } else if (cycle.active) {
+    setCycle({
+      ...cycle,
+      active: false,
+      pct: vwc >= optimalMin ? 100 : cycle.pct,
+    });
+  }
+
+  return cycle;
+}
+
 function CycleProgress({ bed, running, totalSecOverride }) {
   const cycle = useCycleProgress(bed, running, totalSecOverride);
+  const automaticCycle = useAutomaticCycleProgress(
+    bed,
+    running,
+    bed.vwc,
+    bed.vwcOptimalMin,
+  );
 
-  if (bed.cycleType === "auto") {
+  if (bed.cycleType === "auto" || automaticCycle.started) {
     return (
-      <p className="text-xs text-[var(--color-muted)] mt-3">
-        <span className="font-semibold text-[var(--color-ink)]">Automatic cycle</span> — runs until moisture
-        reaches {bed.vwcOptimalMin}%
-        {bed.remainingSec > 0 && ` (safety stop in ${formatCountdown(bed.remainingSec)})`}
-      </p>
+      <div className="mt-3">
+        <div className="mb-1 flex items-center justify-between text-xs">
+          <span className="font-semibold text-[var(--color-ink)]">
+            {automaticCycle.active
+              ? "Automatic irrigation"
+              : bed.vwc >= bed.vwcOptimalMin
+                ? "Optimal moisture reached"
+                : "Automatic cycle stopped"}
+          </span>
+          <span className="tabular-nums text-[var(--color-muted)]">
+            {Math.round(automaticCycle.pct)}% · {Math.round(bed.vwc)}% / {bed.vwcOptimalMin}% moisture
+          </span>
+        </div>
+        <ProgressBar
+          percent={automaticCycle.pct}
+          color={automaticCycle.active ? "bg-sky-500" : "bg-brand"}
+        />
+        {bed.remainingSec > 0 && automaticCycle.active && (
+          <p className="mt-1 text-[10px] text-[var(--color-muted)]">
+            Safety stop in {formatCountdown(bed.remainingSec)}
+          </p>
+        )}
+      </div>
     );
   }
   if (!cycle) return null;
